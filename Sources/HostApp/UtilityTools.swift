@@ -65,12 +65,16 @@ enum UtilityTools {
             }
         }
 
+        let iTermCandidates = [
+            "/Applications/iTerm.app",
+            ConfigStore.realUserHomeDirectory + "/Applications/iTerm.app"
+        ]
+        let iTermPath = iTermCandidates.first { fm.fileExists(atPath: $0) }
+
         let appPath: String
         switch pref {
         case "iterm":
-            appPath = fm.fileExists(atPath: "/Applications/iTerm.app")
-                ? "/Applications/iTerm.app"
-                : "/System/Applications/Utilities/Terminal.app"
+            appPath = iTermPath ?? "/System/Applications/Utilities/Terminal.app"
         case "warp":
             appPath = fm.fileExists(atPath: "/Applications/Warp.app")
                 ? "/Applications/Warp.app"
@@ -80,14 +84,14 @@ enum UtilityTools {
         case "tabby":
             appPath = "/System/Applications/Utilities/Terminal.app"
         default:
-            // auto: prefer Tabby / iTerm2 / Warp if installed, otherwise macOS Terminal
-            if tabbyAppURL() != nil {
-                openInTabby(at: dir)
-                return
-            } else if fm.fileExists(atPath: "/Applications/iTerm.app") {
-                appPath = "/Applications/iTerm.app"
+            // auto: prefer iTerm2 first, then Warp / Tabby / macOS Terminal
+            if let iTermPath = iTermPath {
+                appPath = iTermPath
             } else if fm.fileExists(atPath: "/Applications/Warp.app") {
                 appPath = "/Applications/Warp.app"
+            } else if tabbyAppURL() != nil {
+                openInTabby(at: dir)
+                return
             } else {
                 appPath = "/System/Applications/Utilities/Terminal.app"
             }

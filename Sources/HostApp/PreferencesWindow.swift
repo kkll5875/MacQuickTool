@@ -109,7 +109,7 @@ final class PreferencesWindowController: NSWindowController, NSTableViewDataSour
         termRow.spacing = 8
         let termLabel = NSTextField(labelWithString: "右键「在此打开终端」默认应用:")
         terminalPopup.addItems(withTitles: [
-            "自动（优先 Tabby / iTerm2 / Warp，否则系统终端）",
+            "自动（优先 iTerm2，否则 Warp / Tabby / 系统终端）",
             "系统终端 (Terminal.app)",
             "Tabby",
             "iTerm2",
